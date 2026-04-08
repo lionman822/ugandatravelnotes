@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乌干达野保旅行指南 - HWF & 马拉野保学院</title>
+    <style>
+        /* 专属 Safari 色彩美学 */
+        :root {
+            --bg-color: #F8F4E6; /* 沙黄色 */
+            --text-color: #4A3B32; /* 泥土棕 */
+            --simba-green: #4C723A; /* 标志性野外绿 Simba Green */
+            --simba-green-hover: #3A572C;
+            --accent-color: #D4A373; /* 辅色：暖卡其 */
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 顶部横幅 */
+        .hero {
+            background-color: var(--simba-green);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* 主体内容容器 */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 卡片式段落 */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(74, 59, 50, 0.08);
+            border-left: 6px solid var(--simba-green);
+        }
+
+        h2 {
+            color: var(--simba-green);
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* 交互式待办清单 */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--simba-green);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checklist label {
+            cursor: pointer;
+        }
+
+        .checked-text {
+            text-decoration: line-through;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        /* 折叠手风琴样式 */
+        .accordion {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            transition: 0.4s;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(74, 59, 50, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion:after {
+            content: '\002B'; /* 加号 */
+            color: var(--simba-green);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+
+        .accordion.active:after {
+            content: "\2212"; /* 减号 */
+        }
+
+        .accordion:hover, .active {
+            background-color: #f1ebd9;
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: var(--card-bg);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            border-radius: 0 0 8px 8px;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .panel-content {
+            padding: 15px 0;
+        }
+
+        /* 专属页脚信息 */
+        .footer-profile {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-profile h3 {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .bio-box {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            line-height: 1.8;
+        }
+
+        .social-tags {
+            margin-top: 30px;
+        }
+
+        .social-tags span {
+            display: inline-block;
+            background: var(--simba-green);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin: 8px 5px;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 回顶按钮 */
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--simba-green);
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: background-color 0.3s, transform 0.2s;
+            line-height: 50px;
+            text-align: center;
+            padding: 0;
+        }
+
+        #topBtn:hover {
+            background-color: var(--simba-green-hover);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .hero { padding: 40px 15px; }
+            .hero h1 { font-size: 1.8rem; }
+            .section-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部英雄区 -->
+    <div class="hero">
+        <h1>乌干达野保旅行指南</h1>
+        <p>行前准备与安全操作指南</p>
+        <p style="font-size: 0.95rem; margin-top: 15px; color: var(--bg-color);">发布：HWF栖息地守望者基金会 & 马拉野保学院 (2026版)</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="section-card">
+            <h2>🌍 1. 行程核心信息</h2>
+            <ul>
+                <li><strong>抵达时间：</strong> 2026年9月5日早上（乌干达时间）</li>
+                <li><strong>离开时间：</strong> 2026年9月13日中午前后（乌干达时间）</li>
+                <li><strong>带队导师：</strong> 曹筱玲 (Xiaoling Cao) | +86 13911800906 / +1 (714) 906-0860</li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>🛂 2. 证件与手续确认（请打勾核对）</h2>
+            <ul class="checklist">
+                <li><input type="checkbox" id="c1"><label for="c1">护照有效期在六个月以上，且有两张以上空白页</label></li>
+                <li><input type="checkbox" id="c2"><label for="c2">已购买最高级别国际旅行保险（存好电子和纸质备份）</label></li>
+                <li><input type="checkbox" id="c3"><label for="c3">已提前办理乌干达单次入境旅游电子签证（不接受落地签）</label></li>
+                <li><input type="checkbox" id="c4"><label for="c4">已办理“黄皮书”（黄热病疫苗接种证书）</label></li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>🎒 3. 行李与穿搭指南</h2>
+            <p style="margin-bottom: 15px;"><strong>气候体感：</strong> 温暖、略潮湿、空气清新。白天约 26–28°C，夜间 16–19°C。</p>
+            <ul class="checklist">
+                <li><input type="checkbox" id="c5"><label for="c5">双肩包 + 登机小箱 + 托运箱（强烈建议不带超大行李箱）</label></li>
+                <li><input type="checkbox" id="c6"><label for="c6"><span style="color: #d9534f; font-weight: bold;">严禁：</span>短裤、裙子，以及蓝色和黑色衣服（防采采蝇叮咬）</label></li>
+                <li><input type="checkbox" id="c7"><label for="c7"><strong>推荐：</strong>Safari 大地色系（沙黄色、泥土棕、丛林绿）长袖衣裤</label></li>
+                <li><input type="checkbox" id="c8"><label for="c8">防滑徒步鞋、防风外套、专业防晒衣/帽（SPF 50+）</label></li>
+            </ul>
+        </div>
+
+        <!-- 交互式折叠区域：装备 -->
+        <button class="accordion">📷 4. 摄影及实用装备</button>
+        <div class="panel">
+            <div class="panel-content">
+                <ul class="checklist">
+                    <li><input type="checkbox" id="c9"><label for="c9">长焦单反相机（400mm以上）</label></li>
+                    <li><input type="checkbox" id="c10"><label for="c10">大疆 Osmo Pocket 3（移动录像）</label></li>
+                    <li><input type="checkbox" id="c11"><label for="c11">充足的存储卡与大容量充电宝</label></li>
+                    <li><input type="checkbox" id="c12"><label for="c12">手电筒/头灯、雨衣/雨伞</label></li>
+                    <li><input type="checkbox" id="c13"><label for="c13">户外环保水壶、强效驱蚊液</label></li>
+                    <li><input type="checkbox" id="c14"><label for="c14">个人常备药（创可贴、过敏、止泻等）</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 交互式折叠区域：安全 -->
+        <button class="accordion">⚠️ 5. 安全与野生动物保护红线</button>
+        <div class="panel">
+            <div class="panel-content">
+                <p><strong>个人安全：</strong><br>
+                仅饮用瓶装水；城市野外严禁单独行动；财不外露；绝不进入贫民窟；未经许可绝不拍摄当地人及机场海关；尊重当地文化，避谈敏感话题。</p>
+                <p style="margin-top: 15px;"><strong>野保红线：</strong><br>
+                1. 绝对禁止购买任何野生动物制品（如象牙、犀牛角）。<br>
+                2. 严禁捡拾动物骨骼或采集植物标本离境。<br>
+                3. 绝不投喂、不喧哗、不惊扰野生动物。<br>
+                4. 乘车遇大象、犀牛、河马、野牛必须保持 50 米安全距离，绝不可步行接近。<br>
+                5. 保护区内严禁私自下车、将头手伸出窗外或坐车顶。<br>
+                6. 无痕荒野：不留下一丝垃圾。</p>
+            </div>
+        </div>
+
+        <!-- 交互式折叠区域：物资捐赠 -->
+        <button class="accordion">🎁 6. 公益捐赠物资（自愿参与）</button>
+        <div class="panel">
+            <div class="panel-content">
+                <p>若行李有空间，欢迎携带以下物资至乌干达进行捐赠：</p>
+                <ul style="padding-left: 20px;">
+                    <li>文具（笔记本、签字笔、尺子）</li>
+                    <li>二手笔记本电脑、智能手机（附充电器）</li>
+                    <li>卫衣、雨衣等实用衣物</li>
+                    <li>充电手电筒、望远镜（可自用后捐出）</li>
+                    <li>红外触发相机（需含 >32GB SD卡）、中国结纪念品</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 交互式折叠区域：推荐电影与书籍 -->
+        <button class="accordion">📚 7. 行前必看：电影与书籍</button>
+        <div class="panel">
+            <div class="panel-content">
+                <p><strong>推荐纪录片与电影：</strong></p>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>《生而自由》(Born Free)：乔治和乔伊·亚当森野化狮子的传奇。</li>
+                    <li>《与狮同行》(To Walk with Lions)：托尼·菲茨约翰与乔治·亚当森的野保征途。</li>
+                    <li>《狮子之心》(Lionheart)：美国历史频道拍摄的星巴赴非拯救狮子的纪录片。</li>
+                    <li>《走出非洲》(Out of Africa)：经典的非洲岁月。</li>
+                </ul>
+                <p><strong>推荐书籍：</strong></p>
+                <ul style="padding-left: 20px;">
+                    <li>《守护狮群》—— 星巴 著（三联书店出版）</li>
+                    <li>《马赛马拉野生动物观察指南》—— 星巴 著（电子笔记）</li>
+                    <li>《母狮爱尔莎》—— 乔伊·亚当森 著</li>
+                    <li>《生而狂野》—— 托尼·菲茨约翰 著</li>
+                </ul>
+            </div>
+        </div>
+
+    </div> <!-- Container End -->
+
+    <!-- 专属页脚 / 创始人与机构信息 -->
+    <div class="footer-profile">
+        <h3>联合发布机构：HWF栖息地守望者基金会 & 马拉野保学院</h3>
+        <div class="bio-box">
+            <p style="font-size: 1.1rem; color: var(--accent-color);"><strong>创始人：星巴（Simba Qiang Zhuo）</strong></p>
+            <p>一位扎根肯尼亚马赛马拉的中国探险家，标志性装扮是戴着 Safari 牛仔帽，穿着绿色户外服，披着红色马赛族披风。</p>
+            <p>我致力于研究野生动物行为，化解人兽冲突，保护和恢复野生动物栖息地，并连接全球华人参与非洲野保行动。同时，我也是“马拉野保学院”的创始人。欢迎大家来积极参与我们的野生动物研究和保护项目，为守护全球生态系统的安全贡献力量。</p>
+        </div>
+        
+        <div class="social-tags">
+            <p style="margin-bottom: 15px; font-weight: bold; color: var(--accent-color);">关注我们，参与全球华人的非洲野保行动：</p>
+            <span>📌 小红书：星巴野保日记</span>
+            <span>🎥 微信视频号：星巴野保探险家</span>
+            <span>🌐 微博：星巴狮子之心</span>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.85rem; opacity: 0.5;">© 2026 Habitat Watchers Foundation & Mara Conservation Academy. All rights reserved.</p>
+    </div>
+
+    <!-- 悬浮回顶按钮 -->
+    <button onclick="topFunction()" id="topBtn" title="回到顶部">↑</button>
+
+    <script>
+        // --- 手风琴折叠交互逻辑 ---
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+
+        // --- 待办清单点击划线逻辑 ---
+        var checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+        checkboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                var label = this.nextElementSibling;
+                if (this.checked) {
+                    label.classList.add('checked-text');
+                } else {
+                    label.classList.remove('checked-text');
+                }
+            });
+        });
+
+        // --- 回顶按钮逻辑 ---
+        var mybutton = document.getElementById("topBtn");
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+</body>
+</html>
